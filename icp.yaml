@@ -2,6 +2,18 @@
 
 canisters:
   - name: proxy
+    settings:
+      # 0 means no reserved compute. This is the cheapest option.
+      compute_allocation: 0
+      
+      # Caps the maximum memory the canister can use (e.g., 10 Megabytes).
+      # This prevents it from accidentally accumulating data and draining cycles for storage rent.
+      memory_allocation: "10 MB"
+      
+      # Freezing threshold in seconds (2592000 = ~30 days).
+      # The canister will freeze and stop processing calls to save its remaining 
+      # cycles once its balance drops to a level that can only sustain it for 30 days.
+      freezing_threshold: 2592000
     build:
       steps:
         - type: pre-built
